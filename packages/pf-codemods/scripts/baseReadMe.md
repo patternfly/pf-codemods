@@ -47,6 +47,7 @@ Options:
   --v4               Run v3 to v4 codemods
   --v5               Run v4 to v5 codemods
   --v6               Run v5 to v6 codemods
+  --felt-v1          Run Felt (@rh-felt/react-core) v1 codemods
   -h, --help         display help for command
 ```
 

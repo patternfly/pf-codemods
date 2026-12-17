@@ -2,16 +2,16 @@ import { sync } from "glob";
 import { join } from "path";
 import { readdir, readFile, writeFile } from "fs/promises";
 
-const rulePath = require
-  .resolve("@patternfly/eslint-plugin-pf-codemods")
-  .replace(/dist\/(esm|js)\/index\.js/, join("src", "rules", "v6"));
+const packageEntry = require.resolve("@patternfly/eslint-plugin-pf-codemods");
+const rulesDirFor = (version: string) =>
+  packageEntry.replace(
+    /dist\/(esm|js)\/index\.js/,
+    join("src", "rules", version)
+  );
 
 const baseReadMePath = join(process.cwd(), "scripts", "baseReadMe.md");
-const baseReadMeContent = readFile(baseReadMePath, "utf-8");
 
-const v6RuleDirs = sync(join(rulePath, "*")).sort();
-
-const builtReadMes = v6RuleDirs.map(async (ruleDir) => {
+async function buildRuleReadMe(ruleDir: string) {
   const files = await readdir(ruleDir);
 
   const readMe = files.find((file) => file.includes(".md"));
@@ -37,19 +37,40 @@ const builtReadMes = v6RuleDirs.map(async (ruleDir) => {
   const inputContent = await readFile(join(ruleDir, input), "utf-8");
   const outputContent = await readFile(join(ruleDir, output), "utf-8");
 
-  const builtReadMe = readMeContent
+  return readMeContent
     .replace("%inputExample%", inputContent.trim())
     .replace("%outputExample%", outputContent.trim());
+}
 
-  return builtReadMe;
-});
+const buildSection = (version: string) =>
+  sync(join(rulesDirFor(version), "*"))
+    .sort()
+    .map(buildRuleReadMe);
 
-builtReadMes.unshift(baseReadMeContent);
+async function main() {
+  const baseReadMeContent = await readFile(baseReadMePath, "utf-8");
 
-Promise.all(builtReadMes).then(async (builtReadMes) => {
-  const readMeContent = builtReadMes.reduce(
-    (acc, readMe) => acc + readMe + "\n",
+  const v6ReadMes = await Promise.all(buildSection("v6"));
+  const feltV1ReadMes = await Promise.all(buildSection("felt-v1"));
+
+  const feltV1Heading =
+    "## Felt (v1) rules\n\n" +
+    "Migration codemods for `@rh-felt/react-core`. Run them with " +
+    "`npx @patternfly/pf-codemods --felt-v1 ./path-to-src`.\n";
+
+  const sections = [
+    baseReadMeContent,
+    ...v6ReadMes,
+    feltV1Heading,
+    ...feltV1ReadMes,
+  ];
+
+  const readMeContent = sections.reduce(
+    (acc, section) => acc + section + "\n",
     ""
   );
+
   await writeFile(join(process.cwd(), "README.md"), readMeContent);
-});
+}
+
+main();

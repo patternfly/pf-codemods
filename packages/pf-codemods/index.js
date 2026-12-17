@@ -26,6 +26,7 @@ program
   .option("--v4", "Run v3 to v4 codemods")
   .option("--v5", "Run v4 to v5 codemods")
   .option("--v6", "Run v5 to v6 codemods")
+  .option("--felt-v1", "Run Felt (@rh-felt/react-core) v1 codemods")
   .action(runCodemods);
 
 /**
@@ -71,8 +72,13 @@ async function printResults(eslint, results, format) {
 }
 
 async function getRulesToRemove(options) {
-  const pfVersions = ["v6", "v5", "v4"];
-  let selectedVersion = pfVersions.find((version) => options[version]);
+  const pfVersions = ["v6", "v5", "v4", "felt-v1"];
+  // commander camelCases multi-word flags: --felt-v1 -> options.feltV1
+  const toOptionKey = (version) =>
+    version.replace(/-(\w)/g, (_, char) => char.toUpperCase());
+  let selectedVersion = pfVersions.find(
+    (version) => options[toOptionKey(version)]
+  );
 
   // If only enable-animations is being run, skip the PatternFly version prompt and default to v6 logic
   let skipVersionPrompt = false;
