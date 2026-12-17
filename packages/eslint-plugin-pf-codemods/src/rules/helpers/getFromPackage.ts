@@ -21,7 +21,11 @@ function filterByPackageName(nodes: Declarations[], packageName: string) {
     if (typeof nodeValue !== "string") {
       return false;
     }
-    if (packageName.startsWith("@patternfly")) {
+    // Scopes whose subpath imports (e.g. /dist/esm, /components) should be matched fuzzily.
+    if (
+      packageName.startsWith("@patternfly") ||
+      packageName.startsWith("@rh-felt")
+    ) {
       return pfPackageMatches(packageName, nodeValue);
     }
     return nodeValue === packageName;
