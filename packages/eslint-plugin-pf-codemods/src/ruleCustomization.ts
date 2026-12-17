@@ -64,6 +64,10 @@ export const warningRules = [
   "feltButton-replace-isInline-with-display",
   "feltButton-replace-iconPosition-left-right",
   "feltButton-remove-hasNoPadding",
+  "feltButton-warn-size-lg-unsupported",
+  "feltButton-warn-link-and-anchor-unsupported",
+  "feltButton-warn-specialized-unsupported",
+  "feltButton-warn-loading-unsupported",
 ];
 
 // rules that will run before other rules (move to deprecated?)

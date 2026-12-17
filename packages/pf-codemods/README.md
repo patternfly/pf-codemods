@@ -47,6 +47,7 @@ Options:
   --v4               Run v3 to v4 codemods
   --v5               Run v4 to v5 codemods
   --v6               Run v5 to v6 codemods
+  --felt-v1          Run Felt (@rh-felt/react-core) v1 codemods
   -h, --help         display help for command
 ```
 
@@ -1398,29 +1399,6 @@ import { ExpandableSection } from "@patternfly/react-core";
 export const ExpandableSectionRemoveIsActivePropInput = () => (
   <ExpandableSection  />
 );
-```
-
-
-### foo-the-bar [(#1234)](https://github.com/patternfly/patternfly-react/pull/1234)
-
-We foo'd and bar'd
-
-#### Examples
-
-In:
-
-```jsx
-import { Foo } from "@patternfly/react-core";
-
-export const FooTheBarInput = () => <Foo bar />
-```
-
-Out:
-
-```jsx
-import { Foo } from "@patternfly/react-core";
-
-export const FooTheBarInput = () => <Foo bar />
 ```
 
 
@@ -3232,4 +3210,158 @@ export const WizardStepUpdatedBodyTypingInput = () => (
   <WizardStep  />
 );
 ```
+
+## Felt (v1) rules
+
+Migration codemods for `@rh-felt/react-core`. Run them with `npx @patternfly/pf-codemods --felt-v1 ./path-to-src`.
+
+### feltButton-remove-hasNoPadding
+
+hasNoPadding is not supported on FeltButton and has been removed.
+
+#### Examples
+
+In:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonRemoveHasNoPaddingInput = () => (
+  <FeltButton variant="plain" hasNoPadding>
+    Edit
+  </FeltButton>
+);
+```
+
+Out:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonRemoveHasNoPaddingInput = () => (
+  <FeltButton variant="plain">
+    Edit
+  </FeltButton>
+);
+```
+
+### feltButton-replace-danger-warning-variant-with-status
+
+The "danger" and "warning" variants (and the isDanger prop) are now expressed via the status prop (FeltButtonStatus) on FeltButton.
+
+#### Examples
+
+In:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceDangerWarningVariantWithStatusInput = () => (
+  <FeltButton variant="danger">Delete</FeltButton>
+);
+```
+
+Out:
+
+```jsx
+import { FeltButton, FeltButtonStatus } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceDangerWarningVariantWithStatusInput = () => (
+  <FeltButton status={FeltButtonStatus.danger}>Delete</FeltButton>
+);
+```
+
+### feltButton-replace-iconPosition-left-right
+
+iconPosition values "left" and "right" are not supported on FeltButton. Use "start" and "end".
+
+#### Examples
+
+In:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceIconPositionLeftRightInput = () => (
+  <FeltButton iconPosition="left">Back</FeltButton>
+);
+```
+
+Out:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceIconPositionLeftRightInput = () => (
+  <FeltButton iconPosition="start">Back</FeltButton>
+);
+```
+
+### feltButton-replace-isBlock-with-display
+
+isBlock prop for FeltButton has been deprecated. Use display={FeltButtonDisplay.block} instead.
+
+#### Examples
+
+In:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceIsBlockWithDisplayInput = () => (
+  <FeltButton isBlock>Save</FeltButton>
+);
+```
+
+Out:
+
+```jsx
+import { FeltButton, FeltButtonDisplay } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceIsBlockWithDisplayInput = () => (
+  <FeltButton display={FeltButtonDisplay.block}>Save</FeltButton>
+);
+```
+
+### feltButton-replace-isInline-with-display
+
+isInline prop is no longer supported on FeltButton. Use display={FeltButtonDisplay.inline} instead.
+
+#### Examples
+
+In:
+
+```jsx
+import { FeltButton } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceIsInlineWithDisplayInput = () => (
+  <FeltButton isInline>Learn more</FeltButton>
+);
+```
+
+Out:
+
+```jsx
+import { FeltButton, FeltButtonDisplay } from "@rh-felt/react-core";
+
+export const FeltButtonReplaceIsInlineWithDisplayInput = () => (
+  <FeltButton display={FeltButtonDisplay.inline}>Learn more</FeltButton>
+);
+```
+
+### feltButton-warn-link-and-anchor-unsupported
+
+FeltButton is an action button and does not support link/anchor behavior (`variant="link"`, `component`, or `href`). Felt separates action from navigation, so use a Felt link or CTA component instead.
+
+### feltButton-warn-loading-unsupported
+
+FeltButton does not support a loading state yet (`isLoading` and the `spinnerAria*` props). Handle loading externally or wait for Felt loading support.
+
+### feltButton-warn-size-lg-unsupported
+
+size="lg" is not supported on FeltButton. Large call-to-action styling should use the Felt CTA pattern.
+
+### feltButton-warn-specialized-unsupported
+
+Several specialized PatternFly Button features have no FeltButton equivalent: `isFavorite`/`isFavorited`, `isSettings`, `isHamburger`/`hamburgerVariant`, `variant="stateful"`/`state`, `variant="control"`, `countOptions`, `isCircle`, `isDocked`, `isClicked`, and `isExpanded`. Each usage needs a manual decision.
 
