@@ -9,6 +9,7 @@
     "test:v5": "mocha packages/eslint-plugin-pf-codemods/test/rules/v5",
     "test:v6": "yarn build && mocha packages/eslint-plugin-pf-codemods/dist/js/rules/v6/*/*.test.js",
     "test:felt-v1": "yarn build && mocha packages/eslint-plugin-pf-codemods/dist/js/rules/felt-v1/*/*.test.js",
+    "test:felt-v1:single": "yarn build && node packages/pf-codemods/index.js --felt-v1 --no-cache packages/eslint-plugin-pf-codemods/src/rules/felt-v1/*/*Input.tsx",
     "test:helpers": "yarn build && mocha packages/eslint-plugin-pf-codemods/dist/js/rules/helpers/*.test.js",
     "test:v4:single": "node packages/pf-codemods/index.js --v4 --no-cache test/v4test.tsx",
     "test:v5:single": "node packages/pf-codemods/index.js --no-cache test/test.tsx",

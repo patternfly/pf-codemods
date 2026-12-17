@@ -58,6 +58,12 @@ export const warningRules = [
   "wizard-warn-button-order",
   "wizardFooter-warn-update-markup",
   "wizardNavItem-warn-update-markup",
+  // felt-v1
+  "feltButton-replace-danger-warning-variant-with-status",
+  "feltButton-replace-isBlock-with-display",
+  "feltButton-replace-isInline-with-display",
+  "feltButton-replace-iconPosition-left-right",
+  "feltButton-remove-hasNoPadding",
 ];
 
 // rules that will run before other rules (move to deprecated?)
