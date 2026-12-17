@@ -4,10 +4,11 @@
   "description": "PF codemods monorepo",
   "private": true,
   "scripts": {
-    "test": "yarn test:v4 && yarn test:v5 && yarn test:v6 && yarn test:helpers",
+    "test": "yarn test:v4 && yarn test:v5 && yarn test:v6 && yarn test:felt-v1 && yarn test:helpers",
     "test:v4": "mocha packages/eslint-plugin-pf-codemods/test/rules/v4",
     "test:v5": "mocha packages/eslint-plugin-pf-codemods/test/rules/v5",
     "test:v6": "yarn build && mocha packages/eslint-plugin-pf-codemods/dist/js/rules/v6/*/*.test.js",
+    "test:felt-v1": "yarn build && mocha packages/eslint-plugin-pf-codemods/dist/js/rules/felt-v1/*/*.test.js",
     "test:helpers": "yarn build && mocha packages/eslint-plugin-pf-codemods/dist/js/rules/helpers/*.test.js",
     "test:v4:single": "node packages/pf-codemods/index.js --v4 --no-cache test/v4test.tsx",
     "test:v5:single": "node packages/pf-codemods/index.js --no-cache test/test.tsx",
